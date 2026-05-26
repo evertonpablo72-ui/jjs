@@ -1,0 +1,948 @@
+--// TOTAL CRÉDITOS A MIM: 𝐍𝐉-𝐍𝐈𝐍𝐉𝐀𝐒𝐗
+--// CASO NÃO DER CRÉDITO E TU POSTAR IREI DERRUBAR AONDE TU POSTOU!
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local CoreGui = game:GetService("CoreGui")
+local TextChatService = game:GetService("TextChatService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+
+pcall(function()
+	CoreGui:FindFirstChild("NJ_AUTOJJS"):Destroy()
+end)
+
+-- DETECTAR MOBILE
+local mobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+
+-- TAMANHO RESPONSIVO
+local guiWidth = mobile and 300 or 360
+local guiHeight = mobile and 420 or 500
+
+-- GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "NJ_AUTOJJS"
+gui.Parent = CoreGui
+gui.ResetOnSpawn = false
+
+-- PERSONAGEM
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+player.CharacterAdded:Connect(function(c)
+	character = c
+	humanoid = c:WaitForChild("Humanoid")
+end)
+
+-- FRAME PRINCIPAL
+local main = Instance.new("Frame")
+main.Parent = gui
+main.Size = UDim2.new(0,guiWidth,0,guiHeight)
+main.Position = UDim2.new(0.03,0,0.18,0)
+main.BackgroundColor3 = Color3.fromRGB(14,14,18)
+main.BorderSizePixel = 0
+main.Active = true
+main.Draggable = true
+
+Instance.new("UICorner",main).CornerRadius = UDim.new(0,18)
+
+-- BORDA RGB
+local stroke = Instance.new("UIStroke")
+stroke.Parent = main
+stroke.Thickness = 2
+
+task.spawn(function()
+	while true do
+		for i=0,1,0.01 do
+			stroke.Color = Color3.fromHSV(i,1,1)
+			task.wait()
+		end
+	end
+end)
+
+-- TOPO
+local top = Instance.new("Frame")
+top.Parent = main
+top.Size = UDim2.new(1,0,0,42)
+top.BackgroundColor3 = Color3.fromRGB(20,20,25)
+top.BorderSizePixel = 0
+
+Instance.new("UICorner",top).CornerRadius = UDim.new(0,18)
+
+-- NOME PEQUENO
+local miniName = Instance.new("TextLabel")
+miniName.Parent = top
+miniName.BackgroundTransparency = 1
+miniName.Position = UDim2.new(0,20,0.3,0.4)
+miniName.Size = UDim2.new(0,120,1,0)
+miniName.Font = Enum.Font.Code
+miniName.Text = "By: nj-ninjasx"
+miniName.TextColor3 = Color3.fromRGB(0,255,120)
+miniName.TextSize = 14
+miniName.TextXAlignment = Enum.TextXAlignment.Left
+
+-- TITULO
+local title = Instance.new("TextLabel")
+title.Parent = top
+title.BackgroundTransparency = 1
+title.Size = UDim2.new(1,0,1,0)
+title.Font = Enum.Font.GothamBold
+title.Text = "Painel JJS"
+title.TextColor3 = Color3.new(1,1,1)
+title.TextSize = 17
+
+-- FECHAR
+local close = Instance.new("TextButton")
+close.Parent = top
+close.Size = UDim2.new(0,24,0,24)
+close.Position = UDim2.new(1,-30,0,9)
+close.Text = "X"
+close.Font = Enum.Font.GothamBold
+close.TextColor3 = Color3.new(1,1,1)
+close.TextSize = 14
+close.BackgroundColor3 = Color3.fromRGB(180,0,0)
+close.BorderSizePixel = 0
+
+Instance.new("UICorner",close).CornerRadius = UDim.new(1,0)
+
+close.MouseButton1Click:Connect(function()
+	gui:Destroy()
+end)
+
+-- MINIMIZAR
+local mini = Instance.new("TextButton")
+mini.Parent = top
+mini.Size = UDim2.new(0,24,0,24)
+mini.Position = UDim2.new(1,-60,0,9)
+mini.Text = "-"
+mini.Font = Enum.Font.GothamBold
+mini.TextColor3 = Color3.new(1,1,1)
+mini.TextSize = 18
+mini.BackgroundColor3 = Color3.fromRGB(45,45,45)
+mini.BorderSizePixel = 0
+
+Instance.new("UICorner",mini).CornerRadius = UDim.new(1,0)
+
+local content = Instance.new("Frame")
+content.Parent = main
+content.BackgroundTransparency = 1
+content.Position = UDim2.new(0,0,0,42)
+content.Size = UDim2.new(1,0,1,-42)
+
+local minimized = false
+
+mini.MouseButton1Click:Connect(function()
+
+	minimized = not minimized
+	
+	content.Visible = not minimized
+
+	if minimized then
+		TweenService:Create(main,TweenInfo.new(0.2),{
+			Size = UDim2.new(0,guiWidth,0,42)
+		}):Play()
+	else
+		TweenService:Create(main,TweenInfo.new(0.2),{
+			Size = UDim2.new(0,guiWidth,0,guiHeight)
+		}):Play()
+	end
+end)
+
+-- LABEL
+local function createLabel(text,y,color)
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Parent = content
+	lbl.BackgroundTransparency = 1
+	lbl.Position = UDim2.new(0,18,0,y)
+	lbl.Size = UDim2.new(0,130,0,30)
+	lbl.Font = Enum.Font.GothamBold
+	lbl.Text = text
+	lbl.TextColor3 = color
+	lbl.TextSize = mobile and 14 or 15
+	lbl.TextXAlignment = Enum.TextXAlignment.Left
+
+	return lbl
+end
+
+-- BOX
+local function createBox(y,placeholder)
+
+	local box = Instance.new("TextBox")
+	box.Parent = content
+	box.Size = UDim2.new(0,mobile and 120 or 170,0,38)
+	box.Position = UDim2.new(0.48,0,0,y)
+	box.PlaceholderText = placeholder
+	box.Text = ""
+	box.Font = Enum.Font.GothamBold
+	box.TextSize = 16
+	box.TextColor3 = Color3.new(1,1,1)
+	box.BackgroundColor3 = Color3.fromRGB(20,20,24)
+	box.BorderSizePixel = 0
+
+	Instance.new("UICorner",box).CornerRadius = UDim.new(0,10)
+
+	return box
+end
+
+createLabel("Começar do:",30,Color3.fromRGB(255,255,120))
+local startBox = createBox(25,"0")
+
+createLabel("Até o:",90,Color3.fromRGB(120,180,255))
+local endBox = createBox(85,"5")
+
+createLabel("Final:",150,Color3.fromRGB(255,0,255))
+local suffixBox = createBox(145,"!")
+
+suffixBox.Text = "!"
+
+-- TOGGLE
+createLabel("Pular:",215,Color3.fromRGB(255,0,120))
+
+local toggle = Instance.new("TextButton")
+toggle.Parent = content
+toggle.Size = UDim2.new(0,58,0,28)
+toggle.Position = UDim2.new(0.55,0,0,218)
+toggle.Text = ""
+toggle.BackgroundColor3 = Color3.fromRGB(35,35,35)
+toggle.BorderSizePixel = 0
+
+Instance.new("UICorner",toggle).CornerRadius = UDim.new(1,0)
+
+local circle = Instance.new("Frame")
+circle.Parent = toggle
+circle.Size = UDim2.new(0,22,0,22)
+circle.Position = UDim2.new(0,3,0,3)
+circle.BackgroundColor3 = Color3.new(1,1,1)
+circle.BorderSizePixel = 0
+
+Instance.new("UICorner",circle).CornerRadius = UDim.new(1,0)
+
+local pular = false
+
+toggle.MouseButton1Click:Connect(function()
+
+	pular = not pular
+
+	if pular then
+
+		toggle.BackgroundColor3 = Color3.fromRGB(120,0,255)
+
+		TweenService:Create(circle,TweenInfo.new(0.2),{
+			Position = UDim2.new(0,33,0,3)
+		}):Play()
+
+	else
+
+		toggle.BackgroundColor3 = Color3.fromRGB(35,35,35)
+
+		TweenService:Create(circle,TweenInfo.new(0.2),{
+			Position = UDim2.new(0,3,0,3)
+		}):Play()
+
+	end
+end)
+
+-- TOGGLE SEPARAR
+createLabel("Separar:",255,Color3.fromRGB(0,255,180))
+
+local separarToggle = Instance.new("TextButton")
+separarToggle.Parent = content
+separarToggle.Size = UDim2.new(0,58,0,28)
+separarToggle.Position = UDim2.new(0.55,0,0,258)
+separarToggle.Text = ""
+separarToggle.BackgroundColor3 = Color3.fromRGB(35,35,35)
+separarToggle.BorderSizePixel = 0
+
+Instance.new("UICorner",separarToggle).CornerRadius = UDim.new(1,0)
+
+local separarCircle = Instance.new("Frame")
+separarCircle.Parent = separarToggle
+separarCircle.Size = UDim2.new(0,22,0,22)
+separarCircle.Position = UDim2.new(0,3,0,3)
+separarCircle.BackgroundColor3 = Color3.new(1,1,1)
+separarCircle.BorderSizePixel = 0
+
+Instance.new("UICorner",separarCircle).CornerRadius = UDim.new(1,0)
+
+local separar = false
+
+separarToggle.MouseButton1Click:Connect(function()
+
+	separar = not separar
+
+	if separar then
+
+		separarToggle.BackgroundColor3 = Color3.fromRGB(0,170,120)
+
+		TweenService:Create(separarCircle,TweenInfo.new(0.2),{
+			Position = UDim2.new(0,33,0,3)
+		}):Play()
+
+	else
+
+		separarToggle.BackgroundColor3 = Color3.fromRGB(35,35,35)
+
+		TweenService:Create(separarCircle,TweenInfo.new(0.2),{
+			Position = UDim2.new(0,3,0,3)
+		}):Play()
+
+	end
+end)
+
+-- BOTÃO PLAY
+local play = Instance.new("TextButton")
+play.Parent = content
+play.Size = UDim2.new(0,mobile and 180 or 230,0,48)
+play.Position = UDim2.new(0.18,0,0.78,0)
+play.Text = "▶ INICIAR"
+play.Font = Enum.Font.GothamBold
+play.TextSize = 20
+play.TextColor3 = Color3.fromRGB(170,120,255)
+play.BackgroundColor3 = Color3.fromRGB(12,12,14)
+play.BorderSizePixel = 0
+
+Instance.new("UICorner",play).CornerRadius = UDim.new(0,14)
+
+-- STATUS
+local status = Instance.new("TextLabel")
+status.Parent = content
+status.BackgroundTransparency = 1
+status.Position = UDim2.new(0,0,1,-28)
+status.Size = UDim2.new(1,0,0,20)
+status.Font = Enum.Font.GothamBold
+status.Text = "Parado"
+status.TextColor3 = Color3.fromRGB(180,180,180)
+status.TextSize = 13
+
+-- ANIMAÇÃO
+local anim = Instance.new("Animation")
+anim.AnimationId = "rbxassetid://7014621663"
+
+local function animar()
+
+	pcall(function()
+
+		local track = humanoid:LoadAnimation(anim)
+		track:Play()
+
+	end)
+end
+
+-- CHAT REALMENTE FUNCIONAL
+local function falar(msg)
+
+	local sucesso = false
+
+	pcall(function()
+
+		if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
+
+			local channel = TextChatService.TextChannels:FindFirstChild("RBXGeneral")
+
+			if channel then
+				channel:SendAsync(msg)
+				sucesso = true
+			end
+		end
+	end)
+
+	if not sucesso then
+
+		pcall(function()
+
+			ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(msg,"All")
+
+		end)
+	end
+end
+
+-- NÚMEROS
+local nomes = {
+	[0]="ZERO",
+	[1]="UM",
+	[2]="DOIS",
+	[3]="TRÊS",
+	[4]="QUATRO",
+	[5]="CINCO",
+	[6]="SEIS",
+	[7]="SETE",
+	[8]="OITO",
+	[9]="NOVE",
+	[10]="DEZ",
+	[11]="ONZE",
+	[12]="DOZE",
+	[13]="TREZE",
+	[14]="CATORZE",
+	[15]="QUINZE",
+	[16]="DEZESSEIS",
+	[17]="DEZESSETE",
+	[18]="DEZENOVE",
+	[19]="DEZENOVE",
+	[20]="VINTE",
+	[21]="VINTE E UM",
+	[22]="VINTE E DOIS",
+	[23]="VINTE E TRÊS",
+	[24]="VINTE E QUATRO",
+	[25]="VINTE E CINCO",
+	[26]="VINTE E SEIS",
+	[27]="VINTE E SETE",
+	[28]="VINTE E OITO",
+	[29]="VINTE E NOVE",
+	[30]="TRINTA",
+	[31]="TRINTA E UM",
+	[32]="TRINTA E DOIS",
+	[33]="TRINTA E TRÊS",
+	[34]="TRINTA E QUATRO",
+	[35]="TRINTA E CINCO",
+	[36]="TRINTA E SEIS",
+	[37]="TRINTA E SETE",
+	[38]="TRINTA E OITO",
+	[39]="TRINTA E NOVE",
+	[40]="QUARENTA",
+	[41]="QUARENTA E UM",
+	[42]="QUARENTA E DOIS",
+	[43]="QUARENTA E TRÊS",
+	[44]="QUARENTA E QUATRO",
+	[45]="QUARENTA E CINCO",
+	[46]="QUARENTA E SEIS",
+	[47]="QUARENTA E SETE",
+	[48]="QUARENTA E OITO",
+	[49]="QUARENTA E NOVE",
+	[50]="CINQUENTA",
+	[51]="CINQUENTA E UM",
+	[52]="CINQUENTA E DOIS",
+	[53]="CINQUENTA E TRÊS",
+	[54]="CINQUENTA E QUATRO",
+	[55]="CINQUENTA E CINCO",
+	[56]="CINQUENTA E SEIS",
+	[57]="CINQUENTA E SETE",
+	[58]="CINQUENTA E OITO",
+	[59]="CINQUENTA E NOVE",
+	[60]="SESSENTA",
+	[61]="SESSENTA E UM",
+	[62]="SESSENTA E DOIS",
+	[63]="SESSENTA E TRÊS",
+	[64]="SESSENTA E QUATRO",
+	[65]="SESSENTA E CINCO",
+	[66]="SESSENTA E SEIS",
+	[67]="SESSENTA E SETE",
+	[68]="SESSENTA E OITO",
+	[69]="SESSENTA E NOVE",
+	[70]="SETENTA",
+	[71]="SETENTA E UM",
+	[72]="SETENTA E DOIS",
+	[73]="SETENTA E TRÊS",
+	[74]="SETENTA E QUATRO",
+	[75]="SETENTA E CINCO",
+	[76]="SETENTA E SEIS",
+	[77]="SETENTA E SETE",
+	[78]="SETENTA E OITO",
+	[79]="SETENTA E NOVE",
+	[80]="OITENTA",
+	[81]="OITENTA E UM",
+	[82]="OITENTA E DOIS",
+	[83]="OITENTA E TRÊS",
+	[84]="OITENTA E QUATRO",
+	[85]="OITENTA E CINCO",
+	[86]="OITENTA E SEIS",
+	[87]="OITENTA E SETE",
+	[88]="OITENTA E OITO",
+	[89]="OITENTA E NOVE",
+	[90]="NOVENTA",
+	[91]="NOVENTA E UM",
+	[92]="NOVENTA E DOIS",
+	[93]="NOVENTA E TRÊS",
+	[94]="NOVENTA E QUATRO",
+	[95]="NOVENTA E CINCO",
+	[96]="NOVENTA E SEIS",
+	[97]="NOVENTA E SETE",
+	[98]="NOVENTA E OITO",
+	[99]="NOVENTA E NOVE",
+	[100]="CEM",
+	[101]="CENTO E UM",
+	[102]="CENTO E DOIS",
+	[103]="CENTO E TRÊS",
+	[104]="CENTO E QUATRO",
+	[105]="CENTO E CINCO",
+	[106]="CENTO E SEIS",
+	[107]="CENTO E SETE",
+	[108]="CENTO E OITO",
+	[109]="CENTO E NOVE",
+	[110]="CENTO E DEZ",
+	[111]="CENTO E ONZE",
+	[112]="CENTO E DOZE",
+	[113]="CENTO E TREZE",
+	[114]="CENTO E CATORZE",
+	[115]="CENTO E QUINZE",
+	[116]="CENTO E DEZESSEIS",
+	[117]="CENTO E DEZESSETE",
+	[118]="CENTO E DEZENOVE",
+	[119]="CENTO E DEZENOVE",
+	[120]="CENTO E VINTE",
+	[121]="CENTO E VINTE E UM",
+	[122]="CENTO E VINTE E DOIS",
+	[123]="CENTO E VINTE E TRÊS",
+	[124]="CENTO E VINTE E QUATRO",
+	[125]="CENTO E VINTE E CINCO",
+	[126]="CENTO E VINTE E SEIS",
+	[127]="CENTO E VINTE E SETE",
+	[128]="CENTO E VINTE E OITO",
+	[129]="CENTO E VINTE E NOVE",
+	[130]="CENTO E TRINTA",
+	[131]="CENTO E TRINTA E UM",
+	[132]="CENTO E TRINTA E DOIS",
+	[133]="CENTO E TRINTA E TRÊS",
+	[134]="CENTO E TRINTA E QUATRO",
+	[135]="CENTO E TRINTA E CINCO",
+	[136]="CENTO E TRINTA E SEIS",
+	[137]="CENTO E TRINTA E SETE",
+	[138]="CENTO E TRINTA E OITO",
+	[139]="CENTO E TRINTA E NOVE",
+	[140]="CENTO E QUARENTA",
+	[141]="CENTO E QUARENTA E UM",
+	[142]="CENTO E QUARENTA E DOIS",
+	[143]="CENTO E QUARENTA E TRÊS",
+	[144]="CENTO E QUARENTA E QUATRO",
+	[145]="CENTO E QUARENTA E CINCO",
+	[146]="CENTO E QUARENTA E SEIS",
+	[147]="CENTO E QUARENTA E SETE",
+	[148]="CENTO E QUARENTA E OITO",
+	[149]="CENTO E QUARENTA E NOVE",
+	[150]="CENTO E CINQUENTA",
+	[151]="CENTO E CINQUENTA E UM",
+	[152]="CENTO E CINQUENTA E DOIS",
+	[153]="CENTO E CINQUENTA E TRÊS",
+	[154]="CENTO E CINQUENTA E QUATRO",
+	[155]="CENTO E CINQUENTA E CINCO",
+	[156]="CENTO E CINQUENTA E SEIS",
+	[157]="CENTO E CINQUENTA E SETE",
+	[158]="CENTO E CINQUENTA E OITO",
+	[159]="CENTO E CINQUENTA E NOVE",
+	[160]="CENTO E SESSENTA",
+	[161]="CENTO E SESSENTA E UM",
+	[162]="CENTO E SESSENTA E DOIS",
+	[163]="CENTO E SESSENTA E TRÊS",
+	[164]="CENTO E SESSENTA E QUATRO",
+	[165]="CENTO E SESSENTA E CINCO",
+	[166]="CENTO E SESSENTA E SEIS",
+	[167]="CENTO E SESSENTA E SETE",
+	[168]="CENTO E SESSENTA E OITO",
+	[169]="CENTO E SESSENTA E NOVE",
+	[170]="CENTO E SETENTA",
+	[171]="CENTO E SETENTA E UM",
+	[172]="CENTO E SETENTA E DOIS",
+	[173]="CENTO E SETENTA E TRÊS",
+	[174]="CENTO E SETENTA E QUATRO",
+	[175]="CENTO E SETENTA E CINCO",
+	[176]="CENTO E SETENTA E SEIS",
+	[177]="CENTO E SETENTA E SETE",
+	[178]="CENTO E SETENTA E OITO",
+	[179]="CENTO E SETENTA E NOVE",
+	[180]="CENTO E OITENTA",
+	[181]="CENTO E OITENTA E UM",
+	[182]="CENTO E OITENTA E DOIS",
+	[183]="CENTO E OITENTA E TRÊS",
+	[184]="CENTO E OITENTA E QUATRO",
+	[185]="CENTO E OITENTA E CINCO",
+	[186]="CENTO E OITENTA E SEIS",
+	[187]="CENTO E OITENTA E SETE",
+	[188]="CENTO E OITENTA E OITO",
+	[189]="CENTO E OITENTA E NOVE",
+	[190]="CENTO E NOVENTA",
+	[191]="CENTO E NOVENTA E UM",
+	[192]="CENTO E NOVENTA E DOIS",
+	[193]="CENTO E NOVENTA E TRÊS",
+	[194]="CENTO E NOVENTA E QUATRO",
+	[195]="CENTO E NOVENTA E CINCO",
+	[196]="CENTO E NOVENTA E SEIS",
+	[197]="CENTO E NOVENTA E SETE",
+	[198]="CENTO E NOVENTA E OITO",
+	[199]="CENTO E NOVENTA E NOVE",
+	[200]="DUZENTOS",
+	[201]="DUZENTOS E UM",
+	[202]="DUZENTOS E DOIS",
+	[203]="DUZENTOS E TRÊS",
+	[204]="DUZENTOS E QUATRO",
+	[205]="DUZENTOS E CINCO",
+	[206]="DUZENTOS E SEIS",
+	[207]="DUZENTOS E SETE",
+	[208]="DUZENTOS E OITO",
+	[209]="DUZENTOS E NOVE",
+	[210]="DUZENTOS E DEZ",
+	[211]="DUZENTOS E ONZE",
+	[212]="DUZENTOS E DOZE",
+	[213]="DUZENTOS E TREZE",
+	[214]="DUZENTOS E CATORZE",
+	[215]="DUZENTOS E QUINZE",
+	[216]="DUZENTOS E DEZESSEIS",
+	[217]="DUZENTOS E DEZESSETE",
+	[218]="DUZENTOS E DEZENOVE",
+	[219]="DUZENTOS E DEZENOVE",
+	[220]="DUZENTOS E VINTE",
+	[221]="DUZENTOS E VINTE E UM",
+	[222]="DUZENTOS E VINTE E DOIS",
+	[223]="DUZENTOS E VINTE E TRÊS",
+	[224]="DUZENTOS E VINTE E QUATRO",
+	[225]="DUZENTOS E VINTE E CINCO",
+	[226]="DUZENTOS E VINTE E SEIS",
+	[227]="DUZENTOS E VINTE E SETE",
+	[228]="DUZENTOS E VINTE E OITO",
+	[229]="DUZENTOS E VINTE E NOVE",
+	[230]="DUZENTOS E TRINTA",
+	[231]="DUZENTOS E TRINTA E UM",
+	[232]="DUZENTOS E TRINTA E DOIS",
+	[233]="DUZENTOS E TRINTA E TRÊS",
+	[234]="DUZENTOS E TRINTA E QUATRO",
+	[235]="DUZENTOS E TRINTA E CINCO",
+	[236]="DUZENTOS E TRINTA E SEIS",
+	[237]="DUZENTOS E TRINTA E SETE",
+	[238]="DUZENTOS E TRINTA E OITO",
+	[239]="DUZENTOS E TRINTA E NOVE",
+	[240]="DUZENTOS E QUARENTA",
+	[241]="DUZENTOS E QUARENTA E UM",
+	[242]="DUZENTOS E QUARENTA E DOIS",
+	[243]="DUZENTOS E QUARENTA E TRÊS",
+	[244]="DUZENTOS E QUARENTA E QUATRO",
+	[245]="DUZENTOS E QUARENTA E CINCO",
+	[246]="DUZENTOS E QUARENTA E SEIS",
+	[247]="DUZENTOS E QUARENTA E SETE",
+	[248]="DUZENTOS E QUARENTA E OITO",
+	[249]="DUZENTOS E QUARENTA E NOVE",
+	[250]="DUZENTOS E CINQUENTA",
+	[251]="DUZENTOS E CINQUENTA E UM",
+	[252]="DUZENTOS E CINQUENTA E DOIS",
+	[253]="DUZENTOS E CINQUENTA E TRÊS",
+	[254]="DUZENTOS E CINQUENTA E QUATRO",
+	[255]="DUZENTOS E CINQUENTA E CINCO",
+	[256]="DUZENTOS E CINQUENTA E SEIS",
+	[257]="DUZENTOS E CINQUENTA E SETE",
+	[258]="DUZENTOS E CINQUENTA E OITO",
+	[259]="DUZENTOS E CINQUENTA E NOVE",
+	[260]="DUZENTOS E SESSENTA",
+	[261]="DUZENTOS E SESSENTA E UM",
+	[262]="DUZENTOS E SESSENTA E DOIS",
+	[263]="DUZENTOS E SESSENTA E TRÊS",
+	[264]="DUZENTOS E SESSENTA E QUATRO",
+	[265]="DUZENTOS E SESSENTA E CINCO",
+	[266]="DUZENTOS E SESSENTA E SEIS",
+	[267]="DUZENTOS E SESSENTA E SETE",
+	[268]="DUZENTOS E SESSENTA E OITO",
+	[269]="DUZENTOS E SESSENTA E NOVE",
+	[270]="DUZENTOS E SETENTA",
+	[271]="DUZENTOS E SETENTA E UM",
+	[272]="DUZENTOS E SETENTA E DOIS",
+	[273]="DUZENTOS E SETENTA E TRÊS",
+	[274]="DUZENTOS E SETENTA E QUATRO",
+	[275]="DUZENTOS E SETENTA E CINCO",
+	[276]="DUZENTOS E SETENTA E SEIS",
+	[277]="DUZENTOS E SETENTA E SETE",
+	[278]="DUZENTOS E SETENTA E OITO",
+	[279]="DUZENTOS E SETENTA E NOVE",
+	[280]="DUZENTOS E OITENTA",
+	[281]="DUZENTOS E OITENTA E UM",
+	[282]="DUZENTOS E OITENTA E DOIS",
+	[283]="DUZENTOS E OITENTA E TRÊS",
+	[284]="DUZENTOS E OITENTA E QUATRO",
+	[285]="DUZENTOS E OITENTA E CINCO",
+	[286]="DUZENTOS E OITENTA E SEIS",
+	[287]="DUZENTOS E OITENTA E SETE",
+	[288]="DUZENTOS E OITENTA E OITO",
+	[289]="DUZENTOS E OITENTA E NOVE",
+	[290]="DUZENTOS E NOVENTA",
+	[291]="DUZENTOS E NOVENTA E UM",
+	[292]="DUZENTOS E NOVENTA E DOIS",
+	[293]="DUZENTOS E NOVENTA E TRÊS",
+	[294]="DUZENTOS E NOVENTA E QUATRO",
+	[295]="DUZENTOS E NOVENTA E CINCO",
+	[296]="DUZENTOS E NOVENTA E SEIS",
+	[297]="DUZENTOS E NOVENTA E SETE",
+	[298]="DUZENTOS E NOVENTA E OITO",
+	[299]="DUZENTOS E NOVENTA E NOVE",
+	[300]="TREZENTOS",
+	[301]="TREZENTOS E UM",
+	[302]="TREZENTOS E DOIS",
+	[303]="TREZENTOS E TRÊS",
+	[304]="TREZENTOS E QUATRO",
+	[305]="TREZENTOS E CINCO",
+	[306]="TREZENTOS E SEIS",
+	[307]="TREZENTOS E SETE",
+	[308]="TREZENTOS E OITO",
+	[309]="TREZENTOS E NOVE",
+	[310]="TREZENTOS E DEZ",
+	[311]="TREZENTOS E ONZE",
+	[312]="TREZENTOS E DOZE",
+	[313]="TREZENTOS E TREZE",
+	[314]="TREZENTOS E CATORZE",
+	[315]="TREZENTOS E QUINZE",
+	[316]="TREZENTOS E DEZESSEIS",
+	[317]="TREZENTOS E DEZESSETE",
+	[318]="TREZENTOS E DEZENOVE",
+	[319]="TREZENTOS E DEZENOVE",
+	[320]="TREZENTOS E VINTE",
+	[321]="TREZENTOS E VINTE E UM",
+	[322]="TREZENTOS E VINTE E DOIS",
+	[323]="TREZENTOS E VINTE E TRÊS",
+	[324]="TREZENTOS E VINTE E QUATRO",
+	[325]="TREZENTOS E VINTE E CINCO",
+	[326]="TREZENTOS E VINTE E SEIS",
+	[327]="TREZENTOS E VINTE E SETE",
+	[328]="TREZENTOS E VINTE E OITO",
+	[329]="TREZENTOS E VINTE E NOVE",
+	[330]="TREZENTOS E TRINTA",
+	[331]="TREZENTOS E TRINTA E UM",
+	[332]="TREZENTOS E TRINTA E DOIS",
+	[333]="TREZENTOS E TRINTA E TRÊS",
+	[334]="TREZENTOS E TRINTA E QUATRO",
+	[335]="TREZENTOS E TRINTA E CINCO",
+	[336]="TREZENTOS E TRINTA E SEIS",
+	[337]="TREZENTOS E TRINTA E SETE",
+	[338]="TREZENTOS E TRINTA E OITO",
+	[339]="TREZENTOS E TRINTA E NOVE",
+	[340]="TREZENTOS E QUARENTA",
+	[341]="TREZENTOS E QUARENTA E UM",
+	[342]="TREZENTOS E QUARENTA E DOIS",
+	[343]="TREZENTOS E QUARENTA E TRÊS",
+	[344]="TREZENTOS E QUARENTA E QUATRO",
+	[345]="TREZENTOS E QUARENTA E CINCO",
+	[346]="TREZENTOS E QUARENTA E SEIS",
+	[347]="TREZENTOS E QUARENTA E SETE",
+	[348]="TREZENTOS E QUARENTA E OITO",
+	[349]="TREZENTOS e QUARENTA E NOVE",
+	[350]="TREZENTOS E CINQUENTA",
+	[351]="TREZENTOS E CINQUENTA E UM",
+	[352]="TREZENTOS E CINQUENTA E DOIS",
+	[353]="TREZENTOS E CINQUENTA E TRÊS",
+	[354]="TREZENTOS E CINQUENTA E QUATRO",
+	[355]="TREZENTOS E CINQUENTA E CINCO",
+	[356]="TREZENTOS E CINQUENTA E SEIS",
+	[357]="TREZENTOS E CINQUENTA E SETE",
+	[358]="TREZENTOS E CINQUENTA E OITO",
+	[359]="TREZENTOS E CINQUENTA E NOVE",
+	[360]="TREZENTOS E SESSENTA",
+	[361]="TREZENTOS E SESSENTA E UM",
+	[362]="TREZENTOS E SESSENTA E DOIS",
+	[363]="TREZENTOS E SESSENTA E TRÊS",
+	[364]="TREZENTOS E SESSENTA E QUATRO",
+	[365]="TREZENTOS E SESSENTA E CINCO",
+	[366]="TREZENTOS E SESSENTA E SEIS",
+	[367]="TREZENTOS E SESSENTA E SETE",
+	[368]="TREZENTOS E SESSENTA E OITO",
+	[369]="TREZENTOS E SESSENTA E NOVE",
+	[370]="TREZENTOS E SETENTA",
+	[371]="TREZENTOS E SETENTA E UM",
+	[372]="TREZENTOS E SETENTA E DOIS",
+	[373]="TREZENTOS E SETENTA E TRÊS",
+	[374]="TREZENTOS E SETENTA E QUATRO",
+	[375]="TREZENTOS E SETENTA E CINCO",
+	[376]="TREZENTOS E SETENTA E SEIS",
+	[377]="TREZENTOS E SETENTA E SETE",
+	[378]="TREZENTOS E SETENTA E OITO",
+	[379]="TREZENTOS E SETENTA E NOVE",
+	[380]="TREZENTOS E OITENTA",
+	[381]="TREZENTOS E OITENTA E UM",
+	[382]="TREZENTOS E OITENTA E DOIS",
+	[383]="TREZENTOS E OITENTA E TRÊS",
+	[384]="TREZENTOS E OITENTA E QUATRO",
+	[385]="TREZENTOS E OITENTA E CINCO",
+	[386]="TREZENTOS E OITENTA E SEIS",
+	[387]="TREZENTOS E OITENTA E SETE",
+	[388]="TREZENTOS E OITENTA E OITO",
+	[389]="TREZENTOS E OITENTA E NOVE",
+	[390]="TREZENTOS E NOVENTA",
+	[391]="TREZENTOS E NOVENTA E UM",
+	[392]="TREZENTOS E NOVENTA E DOIS",
+	[393]="TREZENTOS E NOVENTA E TRÊS",
+	[394]="TREZENTOS E NOVENTA E QUATRO",
+	[395]="TREZENTOS E NOVENTA E CINCO",
+	[396]="TREZENTOS E NOVENTA E SEIS",
+	[397]="TREZENTOS E NOVENTA E SETE",
+	[398]="TREZENTOS E NOVENTA E OITO",
+	[399]="TREZENTOS E NOVENTA E NOVE",
+	[400]="QUATROCENTOS",
+	[401]="QUATROCENTOS E UM",
+	[402]="QUATROCENTOS E DOIS",
+	[403]="QUATROCENTOS E TRÊS",
+	[404]="QUATROCENTOS E QUATRO",
+	[405]="QUATROCENTOS E CINCO",
+	[406]="QUATROCENTOS E SEIS",
+	[407]="QUATROCENTOS E SETE",
+	[408]="QUATROCENTOS E OITO",
+	[409]="QUATROCENTOS E NOVE",
+	[410]="QUATROCENTOS E DEZ",
+	[411]="QUATROCENTOS E ONZE",
+	[412]="QUATROCENTOS E DOZE",
+	[413]="QUATROCENTOS E TREZE",
+	[414]="QUATROCENTOS E CATORZE",
+	[415]="QUATROCENTOS E QUINZE",
+	[416]="QUATROCENTOS E DEZESSEIS",
+	[417]="QUATROCENTOS E DEZESSETE",
+	[418]="QUATROCENTOS E DEZENOVE",
+	[419]="QUATROCENTOS E DEZENOVE",
+	[420]="QUATROCENTOS E VINTE",
+	[421]="QUATROCENTOS E VINTE E UM",
+	[422]="QUATROCENTOS E VINTE E DOIS",
+	[423]="QUATROCENTOS E VINTE E TRÊS",
+	[424]="QUATROCENTOS E VINTE E QUATRO",
+	[425]="QUATROCENTOS E VINTE E CINCO",
+	[426]="QUATROCENTOS E VINTE E SEIS",
+	[427]="QUATROCENTOS E VINTE E SETE",
+	[428]="QUATROCENTOS E VINTE E OITO",
+	[429]="QUATROCENTOS E VINTE E NOVE",
+	[430]="QUATROCENTOS E TRINTA",
+	[431]="QUATROCENTOS E TRINTA E UM",
+	[432]="QUATROCENTOS E TRINTA E DOIS",
+	[433]="QUATROCENTOS E TRINTA E TRÊS",
+	[434]="QUATROCENTOS E TRINTA E QUATRO",
+	[435]="QUATROCENTOS E TRINTA E CINCO",
+	[436]="QUATROCENTOS E TRINTA E SEIS",
+	[437]="QUATROCENTOS E TRINTA E SETE",
+	[438]="QUATROCENTOS E TRINTA E OITO",
+	[439]="QUATROCENTOS E TRINTA E NOVE",
+	[440]="QUATROCENTOS E QUARENTA",
+	[441]="QUATROCENTOS E QUARENTA E UM",
+	[442]="QUATROCENTOS E QUARENTA E DOIS",
+	[443]="QUATROCENTOS E QUARENTA E TRÊS",
+	[444]="QUATROCENTOS E QUARENTA E QUATRO",
+	[445]="QUATROCENTOS E QUARENTA E CINCO",
+	[446]="QUATROCENTOS E QUARENTA E SEIS",
+	[447]="QUATROCENTOS E QUARENTA E SETE",
+	[448]="QUATROCENTOS E QUARENTA E OITO",
+	[449]="QUATROCENTOS E QUARENTA E NOVE",
+	[450]="QUATROCENTOS E CINQUENTA",
+	[451]="QUATROCENTOS E CINQUENTA E UM",
+	[452]="QUATROCENTOS E CINQUENTA E DOIS",
+	[453]="QUATROCENTOS E CINQUENTA E TRÊS",
+	[454]="QUATROCENTOS E CINQUENTA E QUATRO",
+	[455]="QUATROCENTOS E CINQUENTA E CINCO",
+	[456]="QUATROCENTOS E CINQUENTA E SEIS",
+	[457]="QUATROCENTOS E CINQUENTA E SETE",
+	[458]="QUATROCENTOS E CINQUENTA E OITO",
+	[459]="QUATROCENTOS E CINQUENTA E NOVE",
+	[460]="QUATROCENTOS E SESSENTA",
+	[461]="QUATROCENTOS E SESSENTA E UM",
+	[462]="QUATROCENTOS E SESSENTA E DOIS",
+	[463]="QUATROCENTOS E SESSENTA E TRÊS",
+	[464]="QUATROCENTOS E SESSENTA E QUATRO",
+	[465]="QUATROCENTOS E SESSENTA E CINCO",
+	[466]="QUATROCENTOS E SESSENTA E SEIS",
+	[467]="QUATROCENTOS E SESSENTA E SETE",
+	[468]="QUATROCENTOS E SESSENTA E OITO",
+	[469]="QUATROCENTOS E SESSENTA E NOVE",
+	[470]="QUATROCENTOS E SETENTA",
+	[471]="QUATROCENTOS E SETENTA E UM",
+	[472]="QUATROCENTOS E SETENTA E DOIS",
+	[473]="QUATROCENTOS E SETENTA E TRÊS",
+	[474]="QUATROCENTOS E SETENTA E QUATRO",
+	[475]="QUATROCENTOS E SETENTA E CINCO",
+	[476]="QUATROCENTOS E SETENTA E SEIS",
+	[477]="QUATROCENTOS E SETENTA E SETE",
+	[478]="QUATROCENTOS E SETENTA E OITO",
+	[479]="QUATROCENTOS E SETENTA E NOVE",
+	[480]="QUATROCENTOS E OITENTA",
+	[481]="QUATROCENTOS E OITENTA E UM",
+	[482]="QUATROCENTOS E OITENTA E DOIS",
+	[483]="QUATROCENTOS E OITENTA E TRÊS",
+	[484]="QUATROCENTOS E OITENTA E QUATRO",
+	[485]="QUATROCENTOS E OITENTA E CINCO",
+	[486]="QUATROCENTOS E OITENTA E SEIS",
+	[487]="QUATROCENTOS E OITENTA E SETE",
+	[488]="QUATROCENTOS E OITENTA E OITO",
+	[489]="QUATROCENTOS E OITENTA E NOVE",
+	[490]="QUATROCENTOS E NOVENTA",
+	[491]="QUATROCENTOS E NOVENTA E UM",
+	[492]="QUATROCENTOS E NOVENTA E DOIS",
+	[493]="QUATROCENTOS E NOVENTA E TRÊS",
+	[494]="QUATROCENTOS E NOVENTA E QUATRO",
+	[495]="QUATROCENTOS E NOVENTA E CINCO",
+	[496]="QUATROCENTOS E NOVENTA E SEIS",
+	[497]="QUATROCENTOS E NOVENTA E SETE",
+	[498]="QUATROCENTOS E NOVENTA E OITO",
+	[499]="QUATROCENTOS E NOVENTA E NOVE",
+	[500]="QUINHENTOS"
+}
+
+local function numeroTexto(n)
+
+	if nomes[n] then
+		return nomes[n]
+	end
+
+	return tostring(n)
+end
+
+-- LOOP
+local running = false
+
+local function iniciar()
+
+	if running then
+		return
+	end
+
+	running = true
+	status.Text = "Executando..."
+
+	local inicio = tonumber(startBox.Text) or 0
+	local fim = tonumber(endBox.Text) or 5
+
+	if fim > 500 then
+		fim = 500
+	end
+
+	for i = inicio, fim do
+
+		if not running then
+			break
+		end
+
+		local texto
+
+if separar then
+	texto = numeroTexto(i).." "..suffixBox.Text
+else
+	texto = numeroTexto(i)..suffixBox.Text
+end
+
+		-- CHAT
+		falar(texto)
+
+		-- ANIMAÇÃO
+		animar()
+
+		-- PULO
+		if pular then
+			humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+		end
+
+		-- MAIS DEVAGAR
+		task.wait(2.3)
+	end
+
+	status.Text = "Finalizado"
+	running = false
+end
+
+play.MouseButton1Click:Connect(function()
+
+	if running then
+
+		running = false
+		status.Text = "Parado"
+		play.Text = "▶ INICIAR"
+
+	else
+
+		play.Text = "■ PARAR"
+
+		task.spawn(function()
+
+			iniciar()
+
+			play.Text = "▶ INICIAR"
+
+		end)
+	end
+end)
